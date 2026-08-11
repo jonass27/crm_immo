@@ -1,0 +1,13 @@
+# Modèle de déploiement pour Render.com (facultatif, mais pratique).
+# Sur render.com : New > Blueprint > sélectionnez ce dépôt, ce fichier
+# configure automatiquement le service pour vous.
+services:
+  - type: web
+    name: crm-immo-api
+    env: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: API_KEY
+        sync: false
