@@ -293,7 +293,7 @@ const GlobalStyle = () => (
       color: var(--ink); outline: none;
     }
     .input:focus, .select:focus, .textarea:focus { border-color: var(--copper); box-shadow: 0 0 0 3px rgba(180,98,46,0.12); }
-    .label { font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-bottom: 5px; display: block; text-transform: uppercase; letter-spacing: 0.03em; }
+    .label { font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-bottom: 8px; display: block; text-transform: uppercase; letter-spacing: 0.03em; }
 
     .badge {
       display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
@@ -569,17 +569,27 @@ function LoginGate({ agents, setAgents, agencyMeta, setAgencyMeta, onSelect }) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-5">
+    <div className="min-h-screen flex items-center justify-center px-6 py-12">
       <div className="w-full max-w-sm">
-        <div className="text-center mb-6">
-          <div className="seal mx-auto mb-3" style={{ width: 56, height: 56, color: "var(--copper)", fontSize: 11 }}>IMMO<br />CRM</div>
-          <div className="font-display text-2xl font-semibold">Bienvenue</div>
-          <div className="text-sm mt-1" style={{ color: "var(--ink-soft)" }}>Le CRM de votre agence, sur mesure.</div>
+        <div className="text-center mb-10">
+          <div className="flex justify-center mb-6">
+            <div style={{ color: "var(--copper)" }}>
+              <svg width="60" height="60" viewBox="0 0 52 52" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 24L26 6L48 24" />
+                <rect x="8" y="24" width="36" height="22" rx="2" />
+                <rect x="20" y="32" width="12" height="14" rx="1.5" />
+                <rect x="11" y="28" width="7" height="6" rx="1" />
+                <rect x="34" y="28" width="7" height="6" rx="1" />
+              </svg>
+            </div>
+          </div>
+          <div className="font-display text-3xl font-semibold">Bienvenue</div>
+          <div className="text-sm mt-3" style={{ color: "var(--ink-soft)" }}>Le CRM de votre agence, sur mesure.</div>
         </div>
 
         {step === "setup" && (
-          <div className="card p-5 flex flex-col gap-3">
-            <div className="font-display font-semibold text-base mb-1">Configuration initiale</div>
+          <div className="card p-7 flex flex-col gap-5">
+            <div className="font-display font-semibold text-lg">Créez votre agence</div>
             <div>
               <label className="label">Nom de l'agence</label>
               <input className="input" value={agencyNom} onChange={(e) => setAgencyNom(e.target.value)} placeholder="Ex. Agence des Tilleuls" />
@@ -592,24 +602,24 @@ function LoginGate({ agents, setAgents, agencyMeta, setAgencyMeta, onSelect }) {
               <label className="label">E-mail</label>
               <input className="input" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="claire@agence.fr" />
             </div>
-            <button className="btn btn-primary mt-2" onClick={createFirstManager}>Créer mon agence</button>
-            <div className="text-[11px] text-center" style={{ color: "var(--ink-soft)" }}>
+            <button className="btn btn-primary" style={{ padding: "12px 16px", fontSize: 15 }} onClick={createFirstManager}>Créer mon agence</button>
+            <div className="text-xs text-center" style={{ color: "var(--ink-soft)" }}>
               Vous pourrez ajouter vos agents ensuite depuis "Équipe & agence".
             </div>
           </div>
         )}
 
         {step === "pick" && (
-          <div className="card p-5 flex flex-col gap-2">
-            <div className="font-display font-semibold text-base mb-1">Qui êtes-vous ?</div>
+          <div className="card p-7 flex flex-col gap-4">
+            <div className="font-display font-semibold text-lg">Qui êtes-vous ?</div>
             {agents.map((a) => (
-              <div key={a.id} className="flex items-center gap-3 p-2.5 rounded-lg cursor-pointer border" style={{ borderColor: "var(--line)" }} onClick={() => onSelect(a.id)}>
-                <div className="rounded-full flex items-center justify-center font-semibold text-sm shrink-0" style={{ width: 36, height: 36, background: "var(--teal-dark)", color: "#fff" }}>
+              <div key={a.id} className="flex items-center gap-4 p-4 rounded-xl cursor-pointer border" style={{ borderColor: "var(--line)" }} onClick={() => onSelect(a.id)}>
+                <div className="rounded-full flex items-center justify-center font-semibold text-sm shrink-0" style={{ width: 42, height: 42, background: "var(--teal-dark)", color: "#fff" }}>
                   {a.nom.slice(0, 2).toUpperCase()}
                 </div>
                 <div className="flex-1">
                   <div className="text-sm font-semibold">{a.nom}</div>
-                  <div className="text-[11px]" style={{ color: "var(--ink-soft)" }}>{a.role === "manager" ? "Responsable d'agence" : "Agent"}</div>
+                  <div className="text-xs mt-1" style={{ color: "var(--ink-soft)" }}>{a.role === "manager" ? "Responsable d'agence" : "Agent"}</div>
                 </div>
                 <ChevronRight size={16} style={{ color: "var(--ink-soft)" }} />
               </div>
